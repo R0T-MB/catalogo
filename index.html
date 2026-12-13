@@ -3,283 +3,743 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hogar · Repara, Construye, Mejora — Herramientas para tu oficio</title>
-<meta name="description" content="Guías y herramientas digitales para trabajadores independientes: cotiza sin perder plata y consigue más trabajos sin pagar publicidad.">
-<meta property="og:title" content="Herramientas para tu oficio">
-<meta property="og:description" content="Cotiza sin perder plata y consigue más trabajos sin pagar publicidad.">
-<meta property="og:image" content="img/cotiza.jpg">
+<title>Hogar | Arregla tú mismo lo que se dañó</title>
+<meta name="description" content="¿Gotea la llave? ¿Subió la luz? Descubre qué pasa, qué necesitas y cómo resolverlo desde tu celular. Prueba gratis.">
+<meta property="og:title" content="Arregla tú mismo lo que se dañó">
+<meta property="og:description" content="Herramientas para tu casa, con dibujos y pasos fáciles de seguir desde el celular.">
+<meta property="og:image" content="https://r0t-mb.github.io/catalogo/img/casa-agua.jpg">
+<meta name="theme-color" content="#fff8ee">
+<link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root{--fondo:#0b1424;--panel:#13203a;--linea:#22314f;--amarillo:#f2b705;--texto:#f4f1ea;--suave:#a9b3c4;--verde:#25d366}
-  *{box-sizing:border-box;margin:0;padding:0}
-  [hidden]{display:none!important}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fondo);color:var(--texto);
-       background-image:linear-gradient(var(--linea) 1px,transparent 1px),linear-gradient(90deg,var(--linea) 1px,transparent 1px);
-       background-size:28px 28px;background-attachment:fixed;min-height:100vh}
-  .contenedor{max-width:480px;margin:0 auto;padding:28px 18px 40px}
-  header{text-align:center;margin-bottom:22px}
-  header img{width:112px;height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
-  header h1{font-size:1.45rem;line-height:1.2;margin-top:8px;letter-spacing:.2px}
-  header h1 span{color:var(--amarillo)}
-  header p{color:var(--suave);font-size:.95rem;margin-top:8px}
-  .redes{display:flex;justify-content:center;gap:10px;margin-top:14px}
-  .redes a{color:var(--texto);text-decoration:none;font-size:.8rem;border:1px solid var(--linea);background:var(--panel);
-           padding:6px 11px;border-radius:999px}
-  .tarjeta{background:var(--panel);border:1px solid var(--linea);border-radius:18px;overflow:hidden;margin-top:18px;
-           box-shadow:0 10px 30px rgba(0,0,0,.35)}
-  .tarjeta img{width:100%;height:auto;display:block;background:#f3f1ec}
-  .cuerpo{padding:16px 16px 18px}
-  .etiqueta{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--amarillo);
-            border:1px solid rgba(242,183,5,.45);padding:4px 8px;border-radius:6px}
-  .cuerpo h2{font-size:1.25rem;line-height:1.25;margin:10px 0 8px}
-  .cuerpo ul{list-style:none;color:var(--suave);font-size:.92rem;line-height:1.5}
-  .cuerpo li::before{content:"✓ ";color:var(--amarillo);font-weight:700}
-  .compra{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
-  .precio{font-size:1.6rem;font-weight:800}.precio small{font-size:.75rem;color:var(--suave);font-weight:600}
-  .boton{flex:1;text-align:center;background:var(--amarillo);color:#111;font-weight:800;text-decoration:none;padding:13px 14px;
-         border-radius:12px;font-size:.98rem}
-  .boton:active{transform:scale(.98)}
-  .whatsapp{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;background:var(--verde);color:#08361b;
-            font-weight:800;text-decoration:none;padding:14px;border-radius:14px}
-  .gratis{display:flex;align-items:center;gap:12px;margin-top:18px;background:linear-gradient(135deg,#f2b705,#f7cf4a);color:#111;
-          text-decoration:none;border-radius:16px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-  .gratis b{display:block;font-size:1.02rem}.gratis span{font-size:.85rem}.gratis i{font-style:normal;font-size:1.6rem}
-  footer{text-align:center;color:var(--suave);font-size:.75rem;margin-top:26px;line-height:1.6}
+@font-face{
+  font-family:Archivo;
+  src:url(fuentes/archivo.woff2) format("woff2");
+  font-weight:400 800;
+  font-stretch:100% 125%;
+  font-display:swap;
+}
+:root{
+  --ink:#16141f;
+  --peach:#f0a878;
+  --grout:#fbe3cf;
+  --paper:#fff8ee;
+  --yellow:#ffd23f;
+  --red:#c9251d;
+  --blue:#35b6ff;
+  --ice:#e3f5ff;
+  --white:#fff;
+  --focus:#1745b6;
+  --line:3px solid var(--ink);
+  --shadow:5px 6px 0 var(--ink);
+  --radius:24px;
+  --space:clamp(16px,4.5vw,32px);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body,h1,h2,h3,p,ul{margin:0}
+body{
+  font-family:Archivo,system-ui,sans-serif;
+  font-size:1rem;
+  line-height:1.5;
+  color:var(--ink);
+  background-color:var(--peach);
+  background-image:
+    radial-gradient(ellipse at 18% 0%,#fff8d9aa,transparent 55%),
+    linear-gradient(var(--grout) 3px,transparent 3px),
+    linear-gradient(90deg,var(--grout) 3px,transparent 3px);
+  background-size:100% 800px,84px 84px,84px 84px;
+  background-repeat:no-repeat,repeat,repeat;
+}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible{
+  outline:4px solid var(--focus);
+  outline-offset:4px;
+  box-shadow:0 0 0 4px white;
+}
+a:active{opacity:.8}
+img,svg{display:block}
+img{max-width:100%;height:auto}
+svg{flex:none}
+h1,h2,h3{
+  font-weight:800;
+  line-height:1.02;
+  letter-spacing:-.045em;
+  text-wrap:balance;
+}
+h2{font-size:clamp(1.85rem,6vw,2.7rem)}
+h3{font-size:clamp(1.65rem,5vw,2.3rem)}
+p{max-width:60ch}
+.wrap{
+  width:min(100%,1080px);
+  margin-inline:auto;
+  padding:16px var(--space) 36px;
+}
+.skip{
+  position:fixed;
+  top:12px;
+  left:12px;
+  z-index:20;
+  padding:12px 18px;
+  background:white;
+  border:var(--line);
+  border-radius:12px;
+  transform:translateY(-180%);
+}
+.skip:focus{transform:none}
+.top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:18px;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  min-height:48px;
+  font-size:1.42rem;
+  font-weight:800;
+  letter-spacing:-.065em;
+  text-decoration:none;
+}
+.brand svg{width:33px;height:33px}
+.tabs{
+  display:flex;
+  background:var(--paper);
+  border:var(--line);
+  border-radius:50px;
+  padding:3px;
+  gap:2px;
+}
+.tabs a{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:44px;
+  padding:8px 12px;
+  border-radius:40px;
+  text-align:center;
+  text-decoration:none;
+  font-size:.94rem;
+  font-weight:700;
+  line-height:1.1;
+}
+.tabs [aria-current]{
+  color:white;
+  background:var(--ink);
+}
+.hero{
+  position:relative;
+  isolation:isolate;
+  background:var(--yellow);
+  border:var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.hero-top{
+  position:relative;
+  display:grid;
+  grid-template-columns:58% 42%;
+  align-items:stretch;
+}
+.hero-copy{
+  position:relative;
+  z-index:2;
+  align-self:center;
+  padding:22px 0 16px 16px;
+}
+h1{
+  font-size:clamp(1.87rem,8.3vw,3.8rem);
+  font-stretch:105%;
+  line-height:.98;
+}
+h1 em{
+  position:relative;
+  display:inline-block;
+  color:var(--red);
+  font-style:normal;
+}
+h1 em:after{
+  content:"";
+  position:absolute;
+  height:4px;
+  width:96%;
+  left:2%;
+  bottom:-4px;
+  background:var(--ink);
+  border-radius:50%;
+  transform:rotate(-3deg);
+}
+.scene{
+  position:relative;
+  min-height:195px;
+  margin-left:-18px;
+  background:var(--ink);
+  clip-path:polygon(17% 0,100% 0,100% 100%,0 100%);
+}
+.scene img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:64% 38%;
+  clip-path:polygon(20% 0,100% 0,100% 100%,3% 100%);
+}
+.hero-bottom{
+  padding:16px;
+  background:var(--paper);
+  border-top:var(--line);
+}
+.hero-bottom p{
+  font-size:1.035rem;
+  font-weight:500;
+  line-height:1.4;
+}
+.hero-bottom strong{font-weight:800}
+.choose{
+  margin-top:32px;
+}
+.choose h2{
+  font-size:clamp(1.6rem,6vw,2.1rem);
+  margin-bottom:15px;
+}
+.choices{
+  display:grid;
+  gap:14px;
+}
+.choice{
+  background:var(--white);
+  border:var(--line);
+  border-radius:19px;
+  box-shadow:4px 4px 0 var(--ink);
+  padding:14px;
+  display:grid;
+  grid-template-columns:48px minmax(0,1fr);
+  gap:12px;
+  align-items:center;
+}
+.choice-icon{
+  width:48px;
+  height:48px;
+  border:2.5px solid var(--ink);
+  background:var(--ice);
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  transform:rotate(-5deg);
+}
+.choice:nth-child(2) .choice-icon{
+  background:#fff0b5;
+  transform:rotate(5deg);
+}
+.choice h3{
+  font-size:1.22rem;
+  line-height:1.15;
+  letter-spacing:-.025em;
+}
+.choice-actions{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:10px;
+  align-items:center;
+}
+.button{
+  min-height:52px;
+  padding:12px 14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  border:var(--line);
+  border-radius:14px;
+  background:var(--yellow);
+  color:var(--ink);
+  font-size:1.04rem;
+  line-height:1.2;
+  font-weight:800;
+  text-decoration:none;
+  text-align:center;
+  box-shadow:0 3px 0 var(--ink);
+}
+.button svg{width:22px;height:22px}
+.button.light{background:var(--white)}
+.button.dark{background:var(--ink);color:var(--white)}
+.details{
+  min-height:48px;
+  display:flex;
+  align-items:center;
+  gap:4px;
+  padding:6px 3px;
+  font-size:.96rem;
+  font-weight:700;
+}
+.details svg{width:17px;height:17px}
+.delivery{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  margin:25px 0 34px;
+  padding:16px;
+  background:var(--paper);
+  border:2px solid var(--ink);
+  border-radius:17px;
+  line-height:1.4;
+}
+.delivery svg{width:32px;height:36px}
+.delivery p{font-size:.97rem}
+.products{
+  display:grid;
+  gap:30px;
+  margin:18px 0 40px;
+}
+.product{
+  min-width:0;
+  background:var(--paper);
+  border:var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  scroll-margin-top:18px;
+  display:flex;
+  flex-direction:column;
+}
+.cover{
+  border-radius:20px 20px 0 0;
+  border-bottom:var(--line);
+  width:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  background:var(--grout);
+}
+.product-body{
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  padding:20px 17px 22px;
+}
+.product-title{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+}
+.product-title h3{flex:1 1 160px}
+.price{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:6px 11px;
+  font-size:1.27rem;
+  font-weight:800;
+  letter-spacing:-.035em;
+  border:2.5px solid var(--ink);
+  border-radius:12px;
+  background:var(--yellow);
+  transform:rotate(3deg);
+}
+.lead{
+  margin-top:13px;
+  font-size:1.1rem;
+  font-weight:700;
+  line-height:1.35;
+}
+.benefits{
+  display:grid;
+  gap:13px;
+  padding:0;
+  margin:19px 0 24px;
+  list-style:none;
+}
+.benefits li{
+  display:grid;
+  gap:10px;
+  grid-template-columns:24px minmax(0,1fr);
+  align-items:start;
+  line-height:1.4;
+}
+.benefits svg{width:24px;height:24px}
+.actions{
+  display:grid;
+  gap:13px;
+  margin-top:auto;
+}
+.vote{
+  position:relative;
+  background:var(--blue);
+  border:var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:22px 16px;
+}
+.vote-head{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+.vote-head svg{width:53px;height:53px}
+.vote p{
+  margin-top:12px;
+  font-weight:500;
+}
+.vote-list{
+  margin-top:18px;
+  display:grid;
+  gap:10px;
+}
+.vote-list a{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  min-height:56px;
+  padding:12px 14px;
+  background:var(--white);
+  border:2.5px solid var(--ink);
+  border-radius:13px;
+  font-weight:700;
+  line-height:1.25;
+  text-decoration:none;
+}
+.vote-list svg{width:22px;height:22px}
+.trade{
+  margin-top:32px;
+  display:grid;
+  grid-template-columns:1fr 58px;
+  gap:12px;
+  padding:23px 19px;
+  background:var(--ink);
+  color:white;
+  border-radius:var(--radius);
+  text-decoration:none;
+  align-items:center;
+}
+.trade h2{font-size:clamp(1.7rem,5vw,2.5rem)}
+.trade p{margin-top:10px}
+.trade strong{
+  display:inline-flex;
+  gap:7px;
+  align-items:center;
+  margin-top:16px;
+  color:var(--yellow);
+  text-decoration:underline;
+  text-underline-offset:5px;
+}
+.trade strong svg{width:22px;height:22px}
+.trade-art{width:58px;height:58px}
+footer{
+  margin-top:28px;
+  padding:19px 16px;
+  border:var(--line);
+  border-radius:20px;
+  background:var(--paper);
+}
+footer p{font-weight:700}
+footer nav{
+  display:flex;
+  flex-wrap:wrap;
+  column-gap:20px;
+  row-gap:4px;
+  margin-top:8px;
+}
+footer a{
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  font-weight:600;
+}
+footer a:first-child{font-weight:800}
+@media(max-width:390px){
+  .top{gap:6px}
+  .brand{font-size:1.24rem}
+  .brand svg{width:28px;height:28px}
+  .tabs a{font-size:.875rem;padding:8px 9px}
+  .hero-copy{padding-left:13px}
+  .choice{padding:12px}
+  .button{padding-inline:10px}
+}
+@media(max-width:340px){
+  .top{flex-wrap:wrap}
+  .tabs{width:100%}
+  .tabs a{flex:1}
+  .hero-top{grid-template-columns:1fr}
+  .scene{margin:0;clip-path:none;min-height:160px}
+  .scene img{clip-path:none}
+  .choice-actions{grid-template-columns:1fr}
+  .details{justify-content:center}
+}
+@media(min-width:540px){
+  .wrap{max-width:740px}
+  .top{margin-bottom:22px}
+  .brand{font-size:1.9rem;gap:8px}
+  .brand svg{width:42px;height:42px}
+  .tabs a{padding-inline:22px;font-size:1rem}
+  .hero-copy{padding:34px 0 34px 30px}
+  .hero-top{grid-template-columns:56% 44%}
+  .scene{min-height:280px}
+  .hero-bottom{padding:20px 28px}
+  .hero-bottom p{font-size:1.2rem}
+  .choice{padding:18px}
+  .choice h3{font-size:1.45rem}
+  .choice-actions{grid-template-columns:1fr auto}
+  .product-body{padding:26px}
+  .vote{padding:30px}
+  .vote-list{grid-template-columns:1fr 1fr}
+  .vote-list a:last-child{grid-column:1/-1}
+  .trade{padding:30px;grid-template-columns:1fr 90px}
+  .trade-art{width:90px;height:90px}
+}
+@media(min-width:820px){
+  .wrap{max-width:1080px;padding-top:26px}
+  .hero-top{grid-template-columns:55% 45%}
+  h1{font-size:clamp(3.4rem,6vw,4.75rem)}
+  .hero-copy{padding:45px 0 45px 42px}
+  .scene{min-height:335px}
+  .hero-bottom{padding:22px 42px}
+  .hero-bottom p{max-width:none}
+  .choose{margin-top:42px}
+  .choices,.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .choice{padding:19px}
+  .choice h3{font-size:1.32rem}
+  .choice-actions{gap:18px}
+  .delivery{align-items:center;padding:16px 22px}
+  .delivery p{max-width:none;font-size:1.05rem}
+  .products{margin-top:24px}
+  .product-body{padding:23px}
+  .vote{padding:36px}
+  .vote-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vote-list a:last-child{grid-column:auto}
+  footer{display:flex;align-items:center;justify-content:space-between;gap:20px}
+  footer nav{margin:0}
+}
+@media(hover:hover){
+  .button:hover{background:var(--blue)}
+  .button.light:hover,.vote-list a:hover,.tabs a:not([aria-current]):hover{
+    background:var(--yellow);
+  }
+  .trade:hover strong,.details:hover,footer a:hover{text-decoration-thickness:3px}
+}
+@media(prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  a{transition:background-color .18s,opacity .12s,box-shadow .18s}
+  .button:active{box-shadow:0 1px 0 var(--ink)}
+}
+@media(forced-colors:active){
+  a:focus-visible{outline:4px solid Highlight}
+  .button,.product,.choice,.vote{box-shadow:none}
+}
 </style>
 </head>
 <body>
-<main class="contenedor">
-  <header>
-    <img src="img/tecnico.png" alt="Técnico de MBG Studio">
-    <h1>Herramientas para <span>trabajar mejor</span> en tu oficio</h1>
-    <p>Guías prácticas y herramientas digitales para electricistas, plomeros, albañiles y técnicos independientes.</p>
-    <nav class="redes">
-      <a href="https://www.youtube.com/@hogarrcm" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://www.instagram.com/hogar_repara_construye_mejora/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.tiktok.com/@repara_construye_mejora" target="_blank" rel="noopener">TikTok</a>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+  <symbol id="arrow" viewBox="0 0 24 24">
+    <path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="down" viewBox="0 0 24 24">
+    <path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="check" viewBox="0 0 28 28">
+    <circle cx="14" cy="14" r="12" fill="#35b6ff" stroke="#16141f" stroke-width="2.4"/>
+    <path d="m8 14 4 4 8-9" fill="none" stroke="#16141f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="drop" viewBox="0 0 40 40">
+    <path d="M20 3C17 10 7 19 7 26a13 13 0 0 0 26 0C33 19 23 9 20 3Z" fill="#35b6ff" stroke="#16141f" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M13 25q-1 6 5 7" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="bolt" viewBox="0 0 40 40">
+    <path d="M24 3 7 23h11l-3 14 18-22H22Z" fill="#ffd23f" stroke="#16141f" stroke-width="3" stroke-linejoin="round"/>
+  </symbol>
+</defs>
+</svg>
+<a class="skip" href="#contenido">Ir al contenido</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./" aria-label="Hogar, inicio">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M8 22 24 8l16 14v19H8Z" fill="#fff8ee" stroke="#16141f" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M3 23 24 5l21 18-5 6L24 15 8 29Z" fill="#c9251d" stroke="#16141f" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M19 41V28h10v13" fill="#ffd23f" stroke="#16141f" stroke-width="3"/>
+      </svg>
+      Hogar
+    </a>
+    <nav class="tabs" aria-label="Secciones">
+      <a href="./" aria-current="page">Para tu casa</a>
+      <a href="oficio/">Para tu oficio</a>
     </nav>
   </header>
 
-  <a class="gratis" href="calculadora/?utm_source=bio&amp;utm_medium=catalogo&amp;utm_campaign=hora">
-    <i>🧮</i><div><b>Gratis: ¿cuánto deberías cobrar por hora?</b><span>Calculadora en 1 minuto, sin registro →</span></div>
-  </a>
-
-  <article class="tarjeta">
-    <img src="img/medidor.jpg?v=2" alt="Un medidor de luz con la boca tapada y un celular que responde quién subió la luz: fue el aire" width="960" height="960" decoding="async">
-    <div class="cuerpo">
-      <span class="etiqueta">Nuevo · Para tu casa</span>
-      <h2>Lo que tu medidor calla</h2>
-      <ul>
-        <li>Descubre qué aparato te está subiendo la luz</li>
-        <li>Comprueba si se te escapa el agua</li>
-        <li>Mira cuánto vas a pagar antes de que llegue la factura</li>
-      </ul>
-      <div class="compra">
-        <div class="precio">$4.99 <small>USD</small></div>
-        <a class="boton" href="https://payhip.com/b/opLz7?utm_source=bio&amp;utm_medium=catalogo&amp;utm_campaign=mbg" data-producto="medidor">Comprar →</a>
+  <main id="contenido">
+    <section class="hero" aria-labelledby="principal">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <h1 id="principal">Arregla<br>tú mismo<br>lo que se<br><em>dañó.</em></h1>
+        </div>
+        <div class="scene">
+          <img src="img/casa-agua.jpg" width="900" height="800" fetchpriority="high" alt="Un hombre sorprendido levanta los brazos mientras el agua invade su casa.">
+        </div>
       </div>
-      <p style="margin:12px 0 0"><a href="https://portal-hogar.martbongroup.workers.dev/medidor/demo" style="color:inherit;font-weight:700">Probar gratis con una casa de ejemplo</a></p>
-    </div>
-  </article>
-
-  <article class="tarjeta">
-    <img src="img/cotiza.jpg" alt="Cotiza sin perder plata: guía y calculadora">
-    <div class="cuerpo">
-      <span class="etiqueta">Guía + calculadora</span>
-      <h2>Cotiza sin perder plata</h2>
-      <ul>
-        <li>Calcula tu costo por hora real</li>
-        <li>Incluye materiales, desperdicio, traslados e imprevistos</li>
-        <li>Cotización en 3 opciones lista para el cliente</li>
-      </ul>
-      <div class="compra">
-        <div class="precio">$15 <small>USD</small></div>
-        <a class="boton" href="https://craft-clear-quote.lovable.app/?utm_source=bio&amp;utm_medium=catalogo&amp;utm_campaign=mbg" data-producto="cotiza">Ver detalles →</a>
+      <div class="hero-bottom">
+        <p>Descubre <strong>qué pasa, qué comprar y cómo hacerlo.</strong> Desde tu celular, con dibujos y pasos fáciles de seguir.</p>
       </div>
-    </div>
-  </article>
+    </section>
 
-  <article class="tarjeta">
-    <img src="img/clientes.jpg" alt="Consigue más trabajos para tu oficio: guía y generador de portafolio">
-    <div class="cuerpo">
-      <span class="etiqueta">Guía + generador de portafolio</span>
-      <h2>Consigue más trabajos sin pagar publicidad</h2>
-      <ul>
-        <li>Muestra mejor tu trabajo y genera confianza</li>
-        <li>Generador de portafolio con tus proyectos</li>
-        <li>Estrategias para conseguir clientes nuevos</li>
-      </ul>
-      <div class="compra">
-        <div class="precio">$14.99 <small>USD</small></div>
-        <a class="boton" href="https://cozy-concept-collection.lovable.app/?utm_source=bio&amp;utm_medium=catalogo&amp;utm_campaign=mbg" data-producto="clientes">Ver detalles →</a>
+    <section class="choose" aria-labelledby="problema">
+      <h2 id="problema">¿Qué te pasa en casa?</h2>
+      <div class="choices">
+        <article class="choice">
+          <div class="choice-icon">
+            <svg width="35" height="35" aria-hidden="true"><use href="#drop"/></svg>
+          </div>
+          <h3>Mi llave no deja de gotear</h3>
+          <div class="choice-actions">
+            <a class="button" href="https://portal-hogar.martbongroup.workers.dev/gotera/demo" aria-label="Contar mis gotas gratis">
+              Contar gotas gratis
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+            <a class="details" href="#gotera" aria-label="Ver cómo arreglar mi llave">
+              Ver más
+              <svg aria-hidden="true"><use href="#down"/></svg>
+            </a>
+          </div>
+        </article>
+        <article class="choice">
+          <div class="choice-icon">
+            <svg width="35" height="35" aria-hidden="true"><use href="#bolt"/></svg>
+          </div>
+          <h3>Me llegó muy cara la luz o el agua</h3>
+          <div class="choice-actions">
+            <a class="button" href="https://portal-hogar.martbongroup.workers.dev/medidor/demo" aria-label="Probar gratis el medidor con una casa de ejemplo">
+              Probar gratis
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+            <a class="details" href="#medidor" aria-label="Ver cómo entender mi consumo">
+              Ver más
+              <svg aria-hidden="true"><use href="#down"/></svg>
+            </a>
+          </div>
+        </article>
       </div>
-    </div>
-  </article>
+    </section>
 
-  <article class="tarjeta">
-    <img src="img/kit-hogar-4en1-portada.svg" alt="Portada del Kit Hogar 4 en 1" width="960" height="960" loading="lazy" decoding="async">
-    <div class="cuerpo">
-      <span class="etiqueta">Paquete · 4 herramientas</span>
-      <h2>Kit Hogar 4 en 1</h2>
-      <ul>
-        <li>Muestra tus servicios y prepara consultas por WhatsApp</li>
-        <li>Facilita que te recomienden y pide reseñas</li>
-        <li>Recibe cuatro herramientas con sus guías y ahorra $10.97</li>
-      </ul>
-      <div class="compra">
-        <div class="precio"><small><del>$25.96</del></small> $14.99 <small>USD</small></div>
-        <a class="boton" href="https://cuatro-ofertas-con-confianza.lovable.app/?utm_source=bio&amp;utm_medium=catalogo&amp;utm_campaign=mbg" data-producto="kit-hogar">Ver detalles →</a>
+    <aside class="delivery" aria-label="Cómo recibes tu compra">
+      <svg viewBox="0 0 40 46" aria-hidden="true">
+        <path d="M5 3h20l10 10v30H5Z" fill="white" stroke="#16141f" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M25 3v11h10" fill="#35b6ff" stroke="#16141f" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="10" y="22" width="20" height="13" rx="4" fill="#ffd23f" stroke="#16141f" stroke-width="2.5"/>
+        <path d="m18 25 6 3.5-6 3.5Z" fill="#16141f"/>
+      </svg>
+      <p><strong>Pagas una sola vez, en Payhip.</strong> Recibes una guía en PDF con el botón que abre tu herramienta.</p>
+    </aside>
+
+    <section aria-labelledby="herramientas">
+      <h2 id="herramientas">Elige tu herramienta</h2>
+      <div class="products">
+        <article class="product" id="gotera">
+          <img class="cover" src="img/gotera.jpg" alt="Una llave resfriada con bufanda y una gota en la nariz, junto a un celular con el primer paso del arreglo." width="960" height="960" decoding="async">
+          <div class="product-body">
+            <div class="product-title">
+              <h3>Adiós, gotera</h3>
+              <span class="price">$2.99</span>
+            </div>
+            <p class="lead">Arregla tú mismo la llave que gotea.</p>
+            <ul class="benefits">
+              <li><svg aria-hidden="true"><use href="#check"/></svg><span>Toca el dibujo donde sale el agua y descubre qué tiene tu llave.</span></li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg><span>Muestra la tarjeta en la ferretería para pedir la pieza correcta.</span></li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg><span>Sigue cada paso con dibujos y letra grande, a tu ritmo.</span></li>
+            </ul>
+            <div class="actions">
+              <a class="button" href="https://payhip.com/b/n3fkt?utm_source=bio&amp;utm_medium=catalogo&amp;utm_campaign=mbg" data-producto="gotera">
+                Arreglar mi llave por $2.99
+                <svg aria-hidden="true"><use href="#arrow"/></svg>
+              </a>
+              <a class="button light" href="https://portal-hogar.martbongroup.workers.dev/gotera/demo">Contar mis gotas gratis</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" id="medidor">
+          <img class="cover" src="img/medidor.jpg?v=2" alt="Un medidor con la boca tapada y un celular que descubre que el aire acondicionado subió la cuenta de luz." width="960" height="960" loading="lazy" decoding="async">
+          <div class="product-body">
+            <div class="product-title">
+              <h3>Lo que tu medidor calla</h3>
+              <span class="price">$4.99</span>
+            </div>
+            <p class="lead">Descubre por qué pagas tanto por la luz o el agua.</p>
+            <ul class="benefits">
+              <li><svg aria-hidden="true"><use href="#check"/></svg><span>Identifica qué aparato te está subiendo la cuenta de luz.</span></li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg><span>Comprueba si se te está escapando el agua.</span></li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg><span>Calcula cuánto podrías pagar antes de que llegue la factura.</span></li>
+            </ul>
+            <div class="actions">
+              <a class="button" href="https://payhip.com/b/opLz7?utm_source=bio&amp;utm_medium=catalogo&amp;utm_campaign=mbg" data-producto="medidor">
+                Hacerlo hablar por $4.99
+                <svg aria-hidden="true"><use href="#arrow"/></svg>
+              </a>
+              <a class="button light" href="https://portal-hogar.martbongroup.workers.dev/medidor/demo">Probar gratis con una casa de ejemplo</a>
+            </div>
+          </div>
+        </article>
       </div>
-    </div>
-  </article>
+    </section>
 
-  <article class="tarjeta">
-    <img src="img/consultas-portada.svg" alt="Guía y Asistente de Consultas en un celular, con un ejemplo de reparación de fuga" width="960" height="960" loading="lazy" decoding="async">
-    <div class="cuerpo">
-      <span class="etiqueta">Guía + asistente de consultas</span>
-      <h2>Deja de explicar lo mismo en cada consulta</h2>
-      <ul>
-        <li>Crea un enlace para cada servicio</li>
-        <li>Recibe la descripción y el sector del cliente por WhatsApp</li>
-        <li>Incluye guía de 24 páginas con ejemplos y plantilla</li>
-      </ul>
-      <div class="compra">
-        <div class="precio">$6.99 <small>USD</small></div>
-        <a class="boton" href="https://consultas-claras-oficios.lovable.app/?utm_source=bio&amp;utm_medium=catalogo&amp;utm_campaign=mbg" data-producto="consultas">Ver detalles →</a>
+    <section class="vote" aria-labelledby="votacion">
+      <div class="vote-head">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M5 10Q5 5 11 5H53Q59 5 59 11V40Q59 46 53 46H31L15 59V46H11Q5 46 5 40Z" fill="white" stroke="#16141f" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M22 20q1-9 11-9 10 0 10 8 0 5-7 8-4 2-4 6" fill="none" stroke="#16141f" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="32" cy="39" r="2.8" fill="#16141f"/>
+        </svg>
+        <h2 id="votacion">¿Cuál hacemos ahora?</h2>
       </div>
-    </div>
-  </article>
-
-  <article class="tarjeta">
-    <img src="img/minicatalogo-portada-fotografica.svg" alt="Guía del Minicatálogo y un catálogo de servicios de pintura en un celular" width="960" height="960" loading="lazy" decoding="async">
-    <div class="cuerpo">
-      <span class="etiqueta">Guía + minicatálogo web</span>
-      <h2>Muestra tus servicios en un enlace</h2>
-      <ul>
-        <li>Publica hasta seis servicios con fotos y zona de atención</li>
-        <li>Comparte un enlace que tus clientes abren sin cuenta</li>
-        <li>Recibe consultas por WhatsApp con el servicio elegido</li>
-      </ul>
-      <div class="compra">
-        <div class="precio">$6.99 <small>USD</small></div>
-        <a class="boton" href="https://oficio-listo-compartible.lovable.app/?utm_source=bio&amp;utm_medium=catalogo&amp;utm_campaign=mbg" data-producto="minicatalogo">Ver detalles →</a>
+      <p>Elige lo que se te dañó y envía tu voto por WhatsApp. La herramienta más pedida será la siguiente.</p>
+      <div class="vote-list" id="votos">
+        <a href="https://wa.me/593967132003?text=La%20llave%20de%20paso%20no%20cierra"><span>La llave de paso no cierra</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://wa.me/593967132003?text=El%20inodoro%20no%20para%20de%20correr"><span>El inodoro no para de correr</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://wa.me/593967132003?text=El%20lavamanos%20est%C3%A1%20tapado"><span>El lavamanos está tapado</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://wa.me/593967132003?text=Hay%20moho%20en%20la%20pared"><span>Hay moho en la pared</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://wa.me/593967132003?text=Se%20me%20da%C3%B1%C3%B3%20otra%20cosa"><span>Se me dañó otra cosa</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
-    </div>
-  </article>
+    </section>
 
-  <article class="tarjeta">
-    <img src="img/referidos-portada-fotografica.svg" alt="Guía y tarjeta de referidos con un ejemplo de pintura residencial" width="960" height="960" loading="lazy" decoding="async">
-    <div class="cuerpo">
-      <span class="etiqueta">Guía + generador de tarjetas</span>
-      <h2>Haz que sea fácil recomendarte</h2>
-      <ul>
-        <li>Comparte tu oficio, zona y contacto en una tarjeta</li>
-        <li>Descarga la imagen y copia el mensaje para reenviar</li>
-        <li>Tus referidos pueden escribirte por WhatsApp sin crear cuenta</li>
-      </ul>
-      <div class="compra">
-        <div class="precio">$4.99 <small>USD</small></div>
-        <a class="boton" href="https://oficio-que-se-recomienda.lovable.app/?utm_source=bio&amp;utm_medium=catalogo&amp;utm_campaign=mbg" data-producto="referidos">Ver detalles →</a>
+    <a class="trade" href="oficio/">
+      <div>
+        <h2>¿Vives de tu oficio?</h2>
+        <p>Calculadora gratis y herramientas para cotizar, cobrar y conseguir clientes.</p>
+        <strong>Ver herramientas de trabajo <svg aria-hidden="true"><use href="#arrow"/></svg></strong>
       </div>
-    </div>
-  </article>
+      <svg class="trade-art" viewBox="0 0 100 100" aria-hidden="true">
+        <g transform="rotate(8 50 50)" stroke="#16141f" stroke-width="5" stroke-linejoin="round">
+          <path d="M32 32V15Q32 10 38 10H62Q68 10 68 15V32" fill="none" stroke="#fff8ee" stroke-width="9"/>
+          <rect x="7" y="26" width="86" height="62" rx="11" fill="#ffd23f"/>
+          <path d="M7 41Q50 66 93 41V33Q93 26 85 26H15Q7 26 7 33Z" fill="#35b6ff"/>
+          <rect x="40" y="45" width="20" height="20" rx="4" fill="#fff8ee"/>
+        </g>
+      </svg>
+    </a>
+  </main>
 
-  <article class="tarjeta">
-    <img src="img/resenas-portada-fotografica.svg" alt="Guía de reseñas y teléfono con una solicitud por WhatsApp" width="960" height="960" loading="lazy" decoding="async">
-    <div class="cuerpo">
-      <span class="etiqueta">Guía + asistente de reseñas</span>
-      <h2>Convierte trabajos terminados en reseñas</h2>
-      <ul>
-        <li>Prepara solicitudes de reseñas para enviar por WhatsApp</li>
-        <li>Lleva el seguimiento y verifica las reseñas en Facebook</li>
-        <li>Descarga testimonios autorizados como imágenes</li>
-      </ul>
-      <div class="compra">
-        <div class="precio">$6.99 <small>USD</small></div>
-        <a class="boton" href="https://hogar-honest-review-studio.lovable.app/?utm_source=bio&amp;utm_medium=catalogo&amp;utm_campaign=mbg" data-producto="resenas">Ver detalles →</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="tarjeta">
-    <img src="img/citas.jpg" alt="Guía de citas y teléfono con la agenda de visitas" width="960" height="960" loading="lazy" decoding="async">
-    <div class="cuerpo">
-      <span class="etiqueta">Guía + agenda de visitas</span>
-      <h2>Confirma la cita antes de salir</h2>
-      <ul>
-        <li>Guarda el horario y el lugar de cada visita en una ficha</li>
-        <li>Prepara mensajes de WhatsApp para confirmar o reprogramar</li>
-        <li>Revisa tus próximas visitas y abre la dirección en Maps</li>
-      </ul>
-      <div class="compra">
-        <div class="precio">$6.99 <small>USD</small></div>
-        <a class="boton" href="https://visita-lista-amable.lovable.app/?utm_source=bio&amp;utm_medium=catalogo&amp;utm_campaign=mbg" data-producto="citas">Ver detalles →</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="tarjeta">
-    <img src="img/entrega.jpg" alt="Técnico con el celular mostrando el antes y el después de un grifo recién instalado" width="960" height="960" loading="lazy" decoding="async">
-    <div class="cuerpo">
-      <span class="etiqueta">Guía + ficha de entrega</span>
-      <h2>Entrega el trabajo con fotos</h2>
-      <ul>
-        <li>Junta las fotos de antes y después de cada tarea</li>
-        <li>Deja por escrito qué revisaste y quién se encarga de lo pendiente</li>
-        <li>Guarda la ficha en PDF y envíala por WhatsApp</li>
-      </ul>
-      <div class="compra">
-        <div class="precio">$9.99 <small>USD</small></div>
-        <a class="boton" href="https://payhip.com/b/OqmGB?utm_source=bio&amp;utm_medium=catalogo&amp;utm_campaign=mbg" data-producto="entrega">Comprar →</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="tarjeta">
-    <img src="img/ganancia.jpg" alt="Mano con el celular mostrando una ganancia real de 130 dólares después de gasolina, materiales y ayudante" width="960" height="960" loading="lazy" decoding="async">
-    <div class="cuerpo">
-      <span class="etiqueta">Guía + calculadora de ganancia</span>
-      <h2>Descubre cuánto ganaste de verdad</h2>
-      <ul>
-        <li>Resta gasolina, materiales, ayudante y lo que siempre se olvida</li>
-        <li>Mira cuánto te deben y cuánto ganas por hora</li>
-        <li>Resumen del mes, en tu moneda</li>
-      </ul>
-      <div class="compra">
-        <div class="precio">$14.99 <small>USD</small></div>
-        <a class="boton" href="https://payhip.com/b/M7cWj?utm_source=bio&amp;utm_medium=catalogo&amp;utm_campaign=mbg" data-producto="ganancia">Comprar →</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="tarjeta">
-    <img src="img/materiales.jpg" alt="Mano con el celular mostrando una lista de materiales marcada, en el pasillo de una ferretería" width="960" height="960" loading="lazy" decoding="async">
-    <div class="cuerpo">
-      <span class="etiqueta">Guía + lista de materiales</span>
-      <h2>Comparte tu lista de materiales</h2>
-      <ul>
-        <li>Cada material con su medida, cantidad y quién lo compra</li>
-        <li>Manda por WhatsApp solo lo que le toca al cliente o al proveedor</li>
-        <li>Marca lo comprado y mira cuánto falta, en tu moneda</li>
-      </ul>
-      <div class="compra">
-        <div class="precio">$4.99 <small>USD</small></div>
-        <a class="boton" href="https://payhip.com/b/9bjtd?utm_source=bio&amp;utm_medium=catalogo&amp;utm_campaign=mbg" data-producto="materiales">Comprar →</a>
-      </div>
-    </div>
-  </article>
-
-  <!-- WhatsApp: se activa al poner el número (formato internacional sin + ni espacios) -->
-  <a class="whatsapp" id="wa" href="#" hidden target="_blank" rel="noopener">💬 ¿Dudas? Escríbeme por WhatsApp</a>
-
-  <footer>Productos digitales · Pago seguro en Hotmart y Payhip<br>Hogar · Repara, Construye, Mejora</footer>
-</main>
+  <footer>
+    <p>¿Tienes una duda?</p>
+    <nav aria-label="Contacto y redes">
+      <a id="wa" href="https://wa.me/593967132003">WhatsApp</a>
+      <a href="https://www.instagram.com/hogar_repara_construye_mejora/">Instagram</a>
+      <a href="https://www.tiktok.com/@repara_construye_mejora">TikTok</a>
+      <a href="https://www.youtube.com/@hogarrcm">YouTube</a>
+      <a href="privacidad/">Privacidad</a>
+    </nav>
+  </footer>
+</div>
 <script>
-  const WHATSAPP = "593967132003";
-  if (WHATSAPP) {
-    const wa = document.getElementById("wa");
-    wa.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hola, vi el catálogo y quiero información sobre las guías.");
-    wa.hidden = false;
-  }
+const wa = text => "https://wa.me/593967132003?text=" + encodeURIComponent(text);
+document.getElementById("wa").href = wa("Hola, vi el catálogo y tengo una duda.");
+for(const link of document.querySelectorAll("#votos a")){
+  const choice = link.querySelector("span").textContent.trim();
+  link.href = wa("Hola, vi el catálogo. Quiero la herramienta para esto: " + choice + ".");
+}
 </script>
 </body>
 </html>
