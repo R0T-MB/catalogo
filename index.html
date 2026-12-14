@@ -501,7 +501,8 @@ footer a:first-child{font-weight:800}
   .hero-bottom{padding:22px 42px}
   .hero-bottom p{max-width:none}
   .choose{margin-top:42px}
-  .choices,.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .choices,.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .choice-actions{grid-template-columns:1fr}
   .choice{padding:19px}
   .choice h3{font-size:1.32rem}
   .choice-actions{gap:18px}
@@ -549,6 +550,10 @@ footer a:first-child{font-weight:800}
   <symbol id="drop" viewBox="0 0 40 40">
     <path d="M20 3C17 10 7 19 7 26a13 13 0 0 0 26 0C33 19 23 9 20 3Z" fill="#35b6ff" stroke="#16141f" stroke-width="3" stroke-linejoin="round"/>
     <path d="M13 25q-1 6 5 7" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="wall" viewBox="0 0 40 40">
+    <path d="M5 6h30v28H5Z" fill="#fff" stroke="#16141f" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M5 34V24q3-6 8-4 2-6 8-4 6-3 8 4 5 0 6 5v9Z" fill="#35b6ff" stroke="#16141f" stroke-width="3" stroke-linejoin="round"/>
   </symbol>
   <symbol id="bolt" viewBox="0 0 40 40">
     <path d="M24 3 7 23h11l-3 14 18-22H22Z" fill="#ffd23f" stroke="#16141f" stroke-width="3" stroke-linejoin="round"/>
@@ -601,6 +606,22 @@ footer a:first-child{font-weight:800}
               <svg aria-hidden="true"><use href="#arrow"/></svg>
             </a>
             <a class="details" href="gotera/" aria-label="Ver cómo arreglar mi llave">
+              Ver más
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+          </div>
+        </article>
+        <article class="choice">
+          <div class="choice-icon">
+            <svg width="35" height="35" aria-hidden="true"><use href="#wall"/></svg>
+          </div>
+          <h3>A mi pared le salen globos</h3>
+          <div class="choice-actions">
+            <a class="button" href="https://portal-hogar.martbongroup.workers.dev/pared/demo" aria-label="Descubrir gratis de dónde viene la humedad">
+              Ver la causa gratis
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+            <a class="details" href="pared/" aria-label="Ver cómo reparar mi pared">
               Ver más
               <svg aria-hidden="true"><use href="#arrow"/></svg>
             </a>
@@ -661,6 +682,29 @@ footer a:first-child{font-weight:800}
           </div>
         </article>
 
+        <article class="product" id="pared">
+          <img class="cover" src="img/pared.jpg?v=1" alt="Mano con un celular que muestra de dónde viene el agua, frente a una pared con la pintura inflada y salitre." width="960" height="960" loading="lazy" decoding="async">
+          <div class="product-body">
+            <div class="product-title">
+              <h3>Desinfla tu pared</h3>
+              <span class="price">$3.99</span>
+            </div>
+            <p class="lead">Quita los globos de la pintura y la humedad que los causa.</p>
+            <ul class="benefits">
+              <li><svg aria-hidden="true"><use href="#check"/></svg><span>Descubre de dónde viene el agua: el suelo, la lluvia, un tubo o el aire.</span></li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg><span>Escribe las medidas y recibe la lista de lo que tienes que comprar.</span></li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg><span>Sigue un calendario que te avisa cuándo raspar, secar y pintar.</span></li>
+            </ul>
+            <div class="actions">
+              <a class="button" href="pared/" data-producto="pared">
+                Ver cómo funciona
+                <svg aria-hidden="true"><use href="#arrow"/></svg>
+              </a>
+              <a class="button light" href="https://portal-hogar.martbongroup.workers.dev/pared/demo">Descubrir la causa gratis</a>
+            </div>
+          </div>
+        </article>
+
         <article class="product" id="medidor">
           <img class="cover" src="img/medidor.jpg?v=3" alt="Medidor de luz en la pared de una casa y un celular que ordena los aparatos que más consumen." width="960" height="960" loading="lazy" decoding="async">
           <div class="product-body">
@@ -679,7 +723,7 @@ footer a:first-child{font-weight:800}
                 Ver cómo funciona
                 <svg aria-hidden="true"><use href="#arrow"/></svg>
               </a>
-              <a class="button light" href="https://portal-hogar.martbongroup.workers.dev/medidor/demo">Probar gratis con una casa de ejemplo</a>
+              <a class="button light" href="https://portal-hogar.martbongroup.workers.dev/medidor/demo">Probar gratis</a>
             </div>
           </div>
         </article>
@@ -695,13 +739,14 @@ footer a:first-child{font-weight:800}
         </svg>
         <h2 id="votacion">¿Cuál hacemos ahora?</h2>
       </div>
-      <p>Elige lo que se te dañó y envía tu voto por WhatsApp. La herramienta más pedida será la siguiente.</p>
+      <p>Elige lo que quieres arreglar o construir y envía tu voto por WhatsApp. La herramienta más pedida será la siguiente.</p>
       <div class="vote-list" id="votos">
-        <a href="https://wa.me/593967132003?text=La%20llave%20de%20paso%20no%20cierra"><span>La llave de paso no cierra</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a href="https://wa.me/593967132003?text=El%20inodoro%20no%20para%20de%20correr"><span>El inodoro no para de correr</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a href="https://wa.me/593967132003?text=El%20lavamanos%20est%C3%A1%20tapado"><span>El lavamanos está tapado</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a href="https://wa.me/593967132003?text=Hay%20moho%20en%20la%20pared"><span>Hay moho en la pared</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a href="https://wa.me/593967132003?text=Se%20me%20da%C3%B1%C3%B3%20otra%20cosa"><span>Se me dañó otra cosa</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://wa.me/593967132003?text=Mi%20voto%3A%20Grietas%20en%20la%20pared"><span>Grietas en la pared</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://wa.me/593967132003?text=Mi%20voto%3A%20Gotera%20en%20el%20techo"><span>Gotera en el techo</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://wa.me/593967132003?text=Mi%20voto%3A%20Un%20estante%20a%20mi%20medida"><span>Un estante a mi medida</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://wa.me/593967132003?text=Mi%20voto%3A%20Cambiar%20un%20interruptor"><span>Cambiar un interruptor</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://wa.me/593967132003?text=Mi%20voto%3A%20Adornos%20con%20lo%20que%20hay%20en%20casa"><span>Adornos con lo que hay en casa</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://wa.me/593967132003?text=Mi%20voto%3A%20Otra%20cosa"><span>Otra cosa</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </section>
 
