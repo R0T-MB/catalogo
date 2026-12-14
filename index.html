@@ -501,8 +501,11 @@ footer a:first-child{font-weight:800}
   .hero-bottom{padding:22px 42px}
   .hero-bottom p{max-width:none}
   .choose{margin-top:42px}
-  .choices{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .choices{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+  .choices>*{grid-column:span 2}
+  .choices>:nth-last-child(-n+2){grid-column:span 3}
   .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .products>.product:first-child:nth-last-child(odd){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
   .choice-actions{grid-template-columns:1fr}
   .choice{padding:19px}
   .choice h3{font-size:1.32rem}
@@ -560,6 +563,10 @@ footer a:first-child{font-weight:800}
     <path d="M5 6h30v28H5Z" fill="#fff" stroke="#16141f" stroke-width="3" stroke-linejoin="round"/>
     <path d="m22 6-5 8 6 6-6 6 4 8" fill="none" stroke="#16141f" stroke-width="3.5" stroke-linejoin="round"/>
   </symbol>
+  <symbol id="roof" viewBox="0 0 40 40">
+    <path d="M4 20 20 6l16 14" fill="none" stroke="#16141f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M20 17q-6 8-6 12a6 6 0 0 0 12 0q0-4-6-12Z" fill="#35b6ff" stroke="#16141f" stroke-width="3" stroke-linejoin="round"/>
+  </symbol>
   <symbol id="bolt" viewBox="0 0 40 40">
     <path d="M24 3 7 23h11l-3 14 18-22H22Z" fill="#ffd23f" stroke="#16141f" stroke-width="3" stroke-linejoin="round"/>
   </symbol>
@@ -600,6 +607,22 @@ footer a:first-child{font-weight:800}
     <section class="choose" aria-labelledby="problema">
       <h2 id="problema">¿Qué te pasa en casa?</h2>
       <div class="choices">
+        <article class="choice">
+          <div class="choice-icon">
+            <svg width="35" height="35" aria-hidden="true"><use href="#roof"/></svg>
+          </div>
+          <h3>El techo me gotea cuando llueve</h3>
+          <div class="choice-actions">
+            <a class="button" href="https://portal-hogar.martbongroup.workers.dev/techo/demo" aria-label="Buscar gratis por dónde entra el agua">
+              Buscarla gratis
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+            <a class="details" href="techo/" aria-label="Ver cómo encontrar y reparar mi gotera del techo">
+              Ver más
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+          </div>
+        </article>
         <article class="choice">
           <div class="choice-icon">
             <svg width="35" height="35" aria-hidden="true"><use href="#drop"/></svg>
@@ -680,6 +703,29 @@ footer a:first-child{font-weight:800}
     <section aria-labelledby="herramientas">
       <h2 id="herramientas">Elige tu herramienta</h2>
       <div class="products">
+        <article class="product" id="techo">
+          <img class="cover" src="img/techo.jpg?v=1" alt="Mano con un celular que muestra dónde buscar en el techo, en una sala con un balde bajo la gotera." width="960" height="960" decoding="async">
+          <div class="product-body">
+            <div class="product-title">
+              <h3>Cazagoteras</h3>
+              <span class="price">$3.99</span>
+            </div>
+            <p class="lead">Encuentra por dónde entra el agua de tu techo y ciérrale el paso.</p>
+            <ul class="benefits">
+              <li><svg aria-hidden="true"><use href="#check"/></svg><span>Mide desde adentro dónde cae la gota y mira en qué parte del techo buscar.</span></li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg><span>Reconoce la falla con dibujos: tornillo, teja, fisura, desagüe y más.</span></li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg><span>Sigue el arreglo paso a paso o lleva un informe listo para el techador.</span></li>
+            </ul>
+            <div class="actions">
+              <a class="button" href="techo/" data-producto="techo">
+                Ver cómo funciona
+                <svg aria-hidden="true"><use href="#arrow"/></svg>
+              </a>
+              <a class="button light" href="https://portal-hogar.martbongroup.workers.dev/techo/demo">Buscar mi gotera gratis</a>
+            </div>
+          </div>
+        </article>
+
         <article class="product" id="gotera">
           <img class="cover" src="img/gotera.jpg?v=3" alt="Mano con un celular que muestra el primer paso, cerrar el agua, junto a una llave que gotea." width="960" height="960" decoding="async">
           <div class="product-body">
@@ -786,7 +832,6 @@ footer a:first-child{font-weight:800}
       <p>Elige lo que quieres arreglar o construir y envía tu voto por WhatsApp. La herramienta más pedida será la siguiente.</p>
       <div class="vote-list" id="votos">
         <a href="https://wa.me/593967132003?text=Mi%20voto%3A%20Herramientas%20caseras"><span>Herramientas caseras</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <a href="https://wa.me/593967132003?text=Mi%20voto%3A%20Gotera%20en%20el%20techo"><span>Gotera en el techo</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <a href="https://wa.me/593967132003?text=Mi%20voto%3A%20Un%20estante%20a%20mi%20medida"><span>Un estante a mi medida</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <a href="https://wa.me/593967132003?text=Mi%20voto%3A%20Cambiar%20un%20interruptor"><span>Cambiar un interruptor</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <a href="https://wa.me/593967132003?text=Mi%20voto%3A%20Adornos%20con%20lo%20que%20hay%20en%20casa"><span>Adornos con lo que hay en casa</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
