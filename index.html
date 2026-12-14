@@ -501,7 +501,8 @@ footer a:first-child{font-weight:800}
   .hero-bottom{padding:22px 42px}
   .hero-bottom p{max-width:none}
   .choose{margin-top:42px}
-  .choices,.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .choices{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
   .choice-actions{grid-template-columns:1fr}
   .choice{padding:19px}
   .choice h3{font-size:1.32rem}
@@ -554,6 +555,10 @@ footer a:first-child{font-weight:800}
   <symbol id="wall" viewBox="0 0 40 40">
     <path d="M5 6h30v28H5Z" fill="#fff" stroke="#16141f" stroke-width="3" stroke-linejoin="round"/>
     <path d="M5 34V24q3-6 8-4 2-6 8-4 6-3 8 4 5 0 6 5v9Z" fill="#35b6ff" stroke="#16141f" stroke-width="3" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="crack" viewBox="0 0 40 40">
+    <path d="M5 6h30v28H5Z" fill="#fff" stroke="#16141f" stroke-width="3" stroke-linejoin="round"/>
+    <path d="m22 6-5 8 6 6-6 6 4 8" fill="none" stroke="#16141f" stroke-width="3.5" stroke-linejoin="round"/>
   </symbol>
   <symbol id="bolt" viewBox="0 0 40 40">
     <path d="M24 3 7 23h11l-3 14 18-22H22Z" fill="#ffd23f" stroke="#16141f" stroke-width="3" stroke-linejoin="round"/>
@@ -622,6 +627,22 @@ footer a:first-child{font-weight:800}
               <svg aria-hidden="true"><use href="#arrow"/></svg>
             </a>
             <a class="details" href="pared/" aria-label="Ver cómo reparar mi pared">
+              Ver más
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+          </div>
+        </article>
+        <article class="choice">
+          <div class="choice-icon">
+            <svg width="35" height="35" aria-hidden="true"><use href="#crack"/></svg>
+          </div>
+          <h3>Mi pared tiene una grieta</h3>
+          <div class="choice-actions">
+            <a class="button" href="https://portal-hogar.martbongroup.workers.dev/grieta/demo" aria-label="Medir mi grieta gratis con el celular">
+              Medirla gratis
+              <svg aria-hidden="true"><use href="#arrow"/></svg>
+            </a>
+            <a class="details" href="grieta/" aria-label="Ver cómo reparar mi grieta">
               Ver más
               <svg aria-hidden="true"><use href="#arrow"/></svg>
             </a>
@@ -705,6 +726,29 @@ footer a:first-child{font-weight:800}
           </div>
         </article>
 
+        <article class="product" id="grieta">
+          <img class="cover" src="img/grieta.jpg?v=1" alt="Mano con un celular que mide una grieta en la pared." width="960" height="960" loading="lazy" decoding="async">
+          <div class="product-body">
+            <div class="product-title">
+              <h3>Grieta a raya</h3>
+              <span class="price">$3.99</span>
+            </div>
+            <p class="lead">Descubre si tu grieta sigue creciendo y repárala tú.</p>
+            <ul class="benefits">
+              <li><svg aria-hidden="true"><use href="#check"/></svg><span>Pon el celular junto a la grieta y mira cuántos milímetros mide.</span></li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg><span>Guarda una medida por semana y sabrás si está quieta o se mueve.</span></li>
+              <li><svg aria-hidden="true"><use href="#check"/></svg><span>Recibe el arreglo para tu caso, la lista de compras y cada paso con dibujos.</span></li>
+            </ul>
+            <div class="actions">
+              <a class="button" href="grieta/" data-producto="grieta">
+                Ver cómo funciona
+                <svg aria-hidden="true"><use href="#arrow"/></svg>
+              </a>
+              <a class="button light" href="https://portal-hogar.martbongroup.workers.dev/grieta/demo">Medir mi grieta gratis</a>
+            </div>
+          </div>
+        </article>
+
         <article class="product" id="medidor">
           <img class="cover" src="img/medidor.jpg?v=3" alt="Medidor de luz en la pared de una casa y un celular que ordena los aparatos que más consumen." width="960" height="960" loading="lazy" decoding="async">
           <div class="product-body">
@@ -741,7 +785,7 @@ footer a:first-child{font-weight:800}
       </div>
       <p>Elige lo que quieres arreglar o construir y envía tu voto por WhatsApp. La herramienta más pedida será la siguiente.</p>
       <div class="vote-list" id="votos">
-        <a href="https://wa.me/593967132003?text=Mi%20voto%3A%20Grietas%20en%20la%20pared"><span>Grietas en la pared</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="https://wa.me/593967132003?text=Mi%20voto%3A%20Herramientas%20caseras"><span>Herramientas caseras</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <a href="https://wa.me/593967132003?text=Mi%20voto%3A%20Gotera%20en%20el%20techo"><span>Gotera en el techo</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <a href="https://wa.me/593967132003?text=Mi%20voto%3A%20Un%20estante%20a%20mi%20medida"><span>Un estante a mi medida</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <a href="https://wa.me/593967132003?text=Mi%20voto%3A%20Cambiar%20un%20interruptor"><span>Cambiar un interruptor</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
