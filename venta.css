@@ -340,6 +340,17 @@ p {
   line-height: 1.4;
 }
 
+.suelto {
+  margin-block: -8px 17px;
+  color: var(--secundario);
+  font-size: 0.96rem;
+}
+
+.cierre .suelto {
+  margin-block: 10px 0;
+  color: #d5dfeb;
+}
+
 .acciones {
   display: grid;
   gap: 11px;
