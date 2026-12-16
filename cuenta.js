@@ -14,7 +14,8 @@
   const avisar = evento => {
     if (prueba || location.hostname !== 'r0t-mb.github.io') return;
     const destino = PORTAL + '/contar?evento=' + evento + '&pagina=' + pagina + '&de=' + (red || 'directo');
-    try { if (!navigator.sendBeacon?.(destino)) fetch(destino, { method: 'POST', mode: 'no-cors', keepalive: true }); } catch {}
+    // fetch y no sendBeacon: Brave descarta sendBeacon hacia otro sitio sin avisar.
+    fetch(destino, { method: 'POST', mode: 'no-cors', keepalive: true, credentials: 'omit' }).catch(() => {});
   };
   for (const enlace of document.querySelectorAll('a[href]')) {
     let d; try { d = new URL(enlace.href); } catch { continue; }
