@@ -129,6 +129,22 @@ p{max-width:60ch}
   color:white;
   background:var(--ink);
 }
+.gift{
+  display:grid;
+  justify-items:center;
+  gap:10px;
+  margin-bottom:22px;
+  padding:20px 16px;
+  text-align:center;
+  color:white;
+  background:var(--red);
+  border:var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.gift[hidden]{display:none}
+.gift p{font-size:1.1rem;font-weight:600;line-height:1.4}
+.gift .button{width:100%;max-width:380px;margin-top:4px;color:var(--ink);background:var(--yellow)}
 .hero{
   position:relative;
   isolation:isolate;
@@ -590,6 +606,22 @@ footer a:first-child{font-weight:800}
   </header>
 
   <main id="contenido">
+    <section class="gift" id="regalo" aria-labelledby="regalo-titulo" hidden>
+      <h2 id="regalo-titulo">🎁 Tu regalo de Navidad, gratis</h2>
+      <p>Una pista: lleva el nombre de tu familia. Se cierra el 31 de diciembre.</p>
+      <a class="button" href="https://portal-hogar.martbongroup.workers.dev/regalo">
+        Abrir mi regalo
+        <svg aria-hidden="true"><use href="#arrow"/></svg>
+      </a>
+    </section>
+    <script>
+    // Aviso del regalo: solo del 20 al 31 de diciembre de 2026, hora de Ecuador.
+    (() => {
+      const ahora = Date.now();
+      document.getElementById("regalo").hidden =
+        ahora < Date.parse("2026-12-20T00:00:00-05:00") || ahora >= Date.parse("2027-01-01T00:00:00-05:00");
+    })();
+    </script>
     <section class="hero" aria-labelledby="principal">
       <div class="hero-top">
         <div class="hero-copy">
